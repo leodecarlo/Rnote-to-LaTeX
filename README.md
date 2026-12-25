@@ -1,6 +1,18 @@
 # Rnote to LaTeX 2.3
 
-Apri **Start**, cerca **Rnote to LaTeX** e scegli una scheda `.rnote`. La finestra indica il numero di pagine e l'orientamento rilevato. Puoi cambiare scheda con **Open Rnote…**.
+Applicazione desktop per Windows che converte una scheda `.rnote` in un sorgente LaTeX autonomo e un PDF. Puoi conservare la grafia originale in locale oppure usare Codex per ottenere testo, formule e diagrammi modificabili.
+
+## Avvio dal repository
+
+1. Scarica ed estrai lo ZIP da GitHub oppure clona il repository con `git clone https://github.com/leodecarlo/Rnote-to-LaTeX.git`.
+2. Installa Python con Tkinter e rendi disponibili `python` e `pythonw.exe` nel `PATH`. La versione usata sul PC di sviluppo è Python 3.14. Installa Pillow con `python -m pip install Pillow`.
+3. Per generare il PDF installa una distribuzione LaTeX come TeX Live con `pdflatex` nel `PATH`, i pacchetti standard, Latin Modern, `adjustbox`, TikZ e `titlesec`. Se la compilazione finale non riesce, l'app conserva il sorgente e segnala il problema.
+4. Per le due modalità modificabili serve anche Codex con una sessione attiva. Per esportare offline scegli **Handwritten pages**.
+5. Apri `Open Rnote to LaTeX.cmd` oppure esegui `python -B rnote_to_latex.py --choose` dalla cartella del progetto.
+
+## Esportazione
+
+Scegli una scheda `.rnote`. La finestra indica il numero di pagine e l'orientamento rilevato. Puoi cambiare scheda con **Open Rnote…**.
 
 1. Lascia selezionato **Checked + TikZ** per controllare i calcoli e ottenere diagrammi modificabili.
 2. Premi **Export .tex + .pdf…** e scegli la cartella e il nome. L'app propone il suffisso `_TikZ` per distinguere il risultato dalle altre esportazioni.
@@ -31,8 +43,8 @@ Se la soluzione è lunga o l'app non riconosce l'inizio della soluzione, le pagi
 
 Le due modalità modificabili usano la sessione del programma Codex e richiedono la connessione. Dopo la conferma, il programma invia a OpenAI l'immagine di ciascuna pagina da elaborare e il testo di un massimo di due pagine precedenti della stessa scheda, per verificare i dati degli esercizi che continuano su più pagine.
 
-## Installazione locale
+## Collegamento Windows e compatibilità
 
-Il collegamento in **Start → Productivity** punta a questa cartella. Puoi usare la ricerca di Windows anche senza icona sul desktop. In alternativa avvia `Open Rnote to LaTeX.cmd`. Servono Python con Tkinter e Pillow, pdfLaTeX, adjustbox e, per i diagrammi, TikZ e titlesec. Se la compilazione finale non riesce l'app conserva il sorgente e segnala il problema.
+Sul PC di sviluppo puoi cercare **Rnote to LaTeX** nel menu **Start → Productivity**. Su un altro PC il collegamento è facoltativo e va creato manualmente.
 
 Il lettore locale è stato provato sulle schede Rnote 0.13.1 delle settimane 4 e 11. Approssima il tratto della penna e omette la quadrettatura. Formati o tratti non supportati vengono segnalati all'apertura.

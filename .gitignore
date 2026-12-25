@@ -1,0 +1,30 @@
+# Appunti e documenti generati
+*.rnote
+*.rnote.*
+*.tex
+*.pdf
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.zip
+page-*.png
+*-assets/
+
+# Configurazione locale e credenziali
+.env
+.env.*
+.codex/
+*.pem
+*.key
+
+# Python e Windows
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+Thumbs.db
+Desktop.ini
