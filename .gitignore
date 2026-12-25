@@ -1,4 +1,4 @@
-# Appunti e documenti generati
+# Notes and generated documents
 *.rnote
 *.rnote.*
 *.tex
@@ -13,14 +13,14 @@
 page-*.png
 *-assets/
 
-# Configurazione locale e credenziali
+# Local configuration and credentials
 .env
 .env.*
 .codex/
 *.pem
 *.key
 
-# Python e Windows
+# Python and Windows
 .venv/
 venv/
 __pycache__/
