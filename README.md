@@ -2,6 +2,15 @@
 
 Export handwritten pages from Rnote as a self-contained `.tex` file and an A4 PDF on Windows.
 
+## Standards for editable exports
+
+- Preserve the original language, wording, notation, hints and intermediate steps.
+- Correct only clear typos and scientific errors, without adding editorial notes.
+- In **Checked + TikZ**, redraw diagrams when possible and retain unclear details as original strokes or images.
+- Keep the original page orientation and group each exercise with its solution when both fit at 11 pt or larger.
+
+## Export modes
+
 | Export mode | What you get |
 | --- | --- |
 | **Handwritten pages** | Page images embedded in LaTeX. Works offline. |
@@ -14,4 +23,4 @@ Export handwritten pages from Rnote as a self-contained `.tex` file and an A4 PD
 2. [Download the ZIP](https://github.com/leodecarlo/Rnote-to-LaTeX/archive/refs/heads/main.zip), extract it and run `Open Rnote to LaTeX.cmd`.
 3. Open a `.rnote` file, choose a mode and click **Export .tex + .pdf…**.
 
-Both editable modes require a signed-in Codex CLI. With your approval, the app sends each page image and up to two previous transcriptions to OpenAI. Codex may correct typos and scientific errors without flagging changes. Check equations, units and diagrams against your notes.
+Both editable modes require a signed-in Codex CLI. With your approval, the app sends each page image and up to two previous transcriptions to OpenAI. Check equations, units and diagrams against your notes.
