@@ -19,7 +19,7 @@ import rnote_job as job
 import rnote_review as tikz
 
 
-WINDOW_TITLE = "Rnote to LaTeX 2.3"
+WINDOW_TITLE = "Rnote to LaTeX 2.3.1"
 ICON = Path(__file__).with_name("Rnote-TeX.ico")
 BACKGROUND = "#eef2ee"
 PAPER = "#fcfdfb"

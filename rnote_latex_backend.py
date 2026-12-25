@@ -551,7 +551,7 @@ def _tex_document(body: str, *, landscape: bool = False, facsimile: bool = False
         "left=14mm,right=14mm,top=12mm,bottom=17mm,footskip=9mm" if landscape else "margin=19mm"
     )
     preamble = [
-        r"\documentclass[11pt]{article}",
+        r"\documentclass[11pt]{article}" if facsimile else r"\documentclass[12pt]{article}",
         r"\usepackage{iftex}",
         r"\ifPDFTeX",
         r"  \usepackage[T1]{fontenc}",
@@ -589,11 +589,19 @@ def _tex_document(body: str, *, landscape: bool = False, facsimile: bool = False
         ])
     if embedded and embedded.count:
         preamble.append(embedded.preamble())
+    if not facsimile:
+        # Standard article has no 13pt option. Set the actual body font once
+        # for layout trials, final output and pages that bypass reflow.
+        preamble.extend([
+            r"\let\RNclassNormal\normalsize",
+            r"\renewcommand{\normalsize}{\RNclassNormal\fontsize{13}{17}\selectfont}",
+        ])
     settings = [r"\begin{document}"]
     if with_tikz:
         settings.append(r"\color{rnink}")
     if not facsimile:
-        settings.extend([r"\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}",
+        settings.extend([r"\normalsize",
+                         r"\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}",
                          r"\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}",
                          r"\setlength{\abovedisplayshortskip}{3pt}",
                          r"\setlength{\belowdisplayshortskip}{4pt}"])

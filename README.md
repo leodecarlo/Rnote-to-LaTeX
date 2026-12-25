@@ -1,4 +1,4 @@
-# Rnote to LaTeX 2.3
+# Rnote to LaTeX 2.3.1
 
 Export handwritten pages from Rnote as a self-contained `.tex` file and an A4 PDF on Windows.
 
@@ -7,7 +7,7 @@ Export handwritten pages from Rnote as a self-contained `.tex` file and an A4 PD
 - Preserve the original language, wording, notation, hints and intermediate steps.
 - Correct only clear typos and scientific errors, without adding editorial notes.
 - In **Checked + TikZ**, redraw diagrams when possible and retain unclear details as original strokes or images.
-- Keep the original page orientation and group each exercise with its solution when both fit at 11 pt or larger.
+- Keep the original page orientation and group each exercise with its solution when both fit at 13 pt or larger.
 
 ## Export modes
 

@@ -201,7 +201,7 @@ def tikz(drawing: str, density=0) -> str:
     height = ("8.0", "5.5", "4.4", "5.3")[density]
     return "\n".join([r"\par\smallskip{\centering", rf"\begin{{adjustbox}}{{max width=.98\linewidth,max totalheight={height}cm}}",
                       r"\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,"
-                      r"every node/.style={font=\small,inner sep=3pt}]",
+                      r"every node/.style={font=\normalsize,inner sep=3pt}]",
                       *strokes, *labels, r"\end{tikzpicture}", r"\end{adjustbox}\par}\smallskip"])
 
 
@@ -239,8 +239,8 @@ def _build(draft, images, pages, *, reflow=True):
             continue
         pieces = [r"\begingroup"]
         if page.density:
-            pieces.extend([r"\small" if page.density in (1, 3) else r"\footnotesize",
-                           r"\setlength{\parskip}{1.5pt plus .5pt minus .5pt}",
+            # A dense page may need more sheets. Keep the 13 pt body size.
+            pieces.extend([r"\setlength{\parskip}{1.5pt plus .5pt minus .5pt}",
                            r"\setlength{\jot}{1.5pt}",
                            r"\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}",
                            r"\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}",

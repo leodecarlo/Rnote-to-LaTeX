@@ -9,7 +9,6 @@ import rnote_job as job
 
 
 PAGE_BREAK = "\n\n\\clearpage\n\n"
-_ROOMY = r"\fontsize{13}{17}\selectfont"
 
 
 @dataclass(frozen=True)
@@ -39,19 +38,17 @@ def _signals(text: str) -> tuple[bool, bool]:
     return question and not answer, answer
 
 
-def _variant(parts: Sequence[Part], columns: int, size: str, gap: int, tikz: bool) -> str:
+def _variant(parts: Sequence[Part], columns: int, gap: int, tikz: bool, *, roomy: bool = False) -> str:
     # The only content change here is emphasis on existing labels. All diagrams,
     # math and paragraphs stay in their original order and remain editable.
     lines = [r"\begingroup"]
-    if size:
-        lines.append(size)
     if columns == 3:
         lines.append(r"\setlength{\columnsep}{7mm}")
-    if tikz and size:
+    if tikz and roomy:
         lines.extend([r"\titleformat{\section}{\LARGE\sffamily\bfseries\color{rnblue}}{}{0pt}{}",
                       r"\titleformat{\subsection}{\Large\sffamily\bfseries\color{rngreen}}{\thesubsection}{.7em}{}",
                       r"\titlespacing*{\subsection}{0pt}{6pt}{4pt}"])
-    if size == _ROOMY:
+    if roomy:
         # A sparse sheet has room for a larger drawing, still constrained by
         # its existing maximum width and height. Preserve all relative sizes.
         if tikz:
@@ -71,7 +68,7 @@ def _variant(parts: Sequence[Part], columns: int, size: str, gap: int, tikz: boo
         lines.append(_LABEL.sub(lambda m: "{" + style + " " + m[0] + "}", part.body))
     if columns > 1:
         lines.append(r"\end{multicols}")
-    if size == _ROOMY:
+    if roomy:
         lines.append(r"\vspace{\stretch{2.5}}")
     lines.append(r"\par\endgroup")
     return "\n".join(lines)
@@ -80,12 +77,12 @@ def _variant(parts: Sequence[Part], columns: int, size: str, gap: int, tikz: boo
 def _choices(parts: Sequence[Part], landscape: bool, tikz: bool):
     pair = len(parts) == 2
     columns = 2 if landscape and (pair or r"\begin{multicols}" in parts[0].original) else 1
-    # Start spacious. Never use smaller text or smaller display spacing than
-    # the normal 11pt worksheet just to squeeze a solution onto the sheet.
-    for size, gap in ((_ROOMY, 9 if pair else 10), (r"\large", 7), ("", 4)):
-        yield _variant(parts, columns, size, gap, tikz)
+    # Vary spacing and columns only. Every trial inherits the 13 pt body font.
+    yield _variant(parts, columns, 9 if pair else 10, tikz, roomy=True)
+    for gap in (7, 4):
+        yield _variant(parts, columns, gap, tikz)
     if pair and landscape:
-        yield _variant(parts, 3, "", 5, tikz)
+        yield _variant(parts, 3, 5, tikz)
 
 
 _PROBE = re.compile(
