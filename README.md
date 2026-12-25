@@ -20,7 +20,7 @@ Export handwritten pages from Rnote as a self-contained `.tex` file and an A4 PD
 ## Quick start
 
 1. Install Python with Tkinter and a LaTeX distribution such as TeX Live. Make sure `python` and `pdflatex` are on your `PATH`, then run `python -m pip install Pillow`.
-2. [Download the ZIP](https://github.com/leodecarlo/Rnote-to-LaTeX/archive/refs/heads/main.zip), extract it and run `Open Rnote to LaTeX.cmd`.
+2. [Download the ZIP](https://github.com/Apps-and-Tweaks/Rnote-to-LaTeX/archive/refs/heads/main.zip), extract it and run `Open Rnote to LaTeX.cmd`.
 3. Open a `.rnote` file, choose a mode and click **Export .tex + .pdf…**.
 
 Both editable modes require a signed-in Codex CLI. With your approval, the app sends each page image and up to two previous transcriptions to OpenAI. Check equations, units and diagrams against your notes.
